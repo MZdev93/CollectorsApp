@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.SettingsPage"
+             Title="Settings">
+    
+    <TableView Intent="Menu">
+        <TableRoot>
+            <TableSection>
+                <TextCell x:Name="GeneralOptionsCell" Text="General" TextColor="Silver" Tapped="GeneralOptions_Tapped"/>
+                <TextCell x:Name="AppearanceOptionsCell" Text="Appearance" TextColor="Silver" Tapped="AppearanceOptions_Tapped"/>
+                <TextCell x:Name="SoundOptionsCell" Text="Sound" TextColor="Silver" Tapped="SoundOptions_Tapped"/>
+                <TextCell x:Name="NotificationsOptionsCell" Text="Notifications" TextColor="Silver" Tapped="NotificationsOptions_Tapped"/>
+                <TextCell x:Name="AccountSettingsOptionsCell" Text="Account Settings" TextColor="Silver" Tapped="AccountSettingsOptions_Tapped"/>
+                <TextCell x:Name="AboutOptionsCell" Text="About" TextColor="Silver" Tapped="AboutOptions_Tapped"/>
+            </TableSection>
+        </TableRoot>
+    </TableView>
+
+</ContentPage>

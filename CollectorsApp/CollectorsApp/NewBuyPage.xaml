@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:CollectorsApp"
+             x:Class="CollectorsApp.NewBuyPage">
+
+        <ContentPage.Resources>
+        <local:ByteArrayToImageSourceConverter x:Key="ByteArrayToImageSourceConverter" />
+    </ContentPage.Resources>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Order="Primary" Priority="1" IconImageSource="ThreeDots.png" Clicked="NewBuySortAndFilterButton_Clicked"/>
+        <ToolbarItem Order="Primary" Priority="0" IconImageSource="Search.png" Clicked="NewBuySearchButton_Clicked"/>
+    </ContentPage.ToolbarItems>
+
+    <StackLayout>
+
+        <Picker x:Name="SortAndFilterPicker" IsVisible="False" SelectedIndexChanged="NewBuySortAndFilterPicker_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>Sort by Title (Ascending)</x:String>
+                <x:String>Sort by Title (Descending)</x:String>
+                <x:String>Sort by Date (Newest First)</x:String>
+                <x:String>Sort by Date (Oldest First)</x:String>
+                <x:String>Sort by Price (Low to High)</x:String>
+                <x:String>Sort by Price (High to Low)</x:String>
+                <x:String>Sort by Views (Low to High)</x:String>
+                <x:String>Sort by Views (High to Low)</x:String>
+                <x:String>Categories:</x:String>
+                <x:String>All</x:String>
+                <x:String>Cards</x:String>
+                <x:String>Coins</x:String>
+                <x:String>Postage Stamps</x:String>
+                <x:String>Toys</x:String>
+                <x:String>Other</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <CollectionView x:Name="NewBuyCollectionView" SelectionMode="Single" SelectionChanged="NewBuyCollectionView_SelectionChanged">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Grid Padding="10" RowSpacing="10" ColumnSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Grid.RowSpan="2"
+                       Source="{Binding Image, Converter={StaticResource ByteArrayToImageSourceConverter}}"
+                       Aspect="AspectFill"
+                       HeightRequest="60"
+                       WidthRequest="60" />
+                    <Image Grid.RowSpan="2"
+                       Source="{Binding ImageUrl}"
+                       Aspect="AspectFill"
+                       HeightRequest="60"
+                       WidthRequest="60" />
+                    <Label Grid.Row="0"
+                        Grid.Column="1"
+                       Text="{Binding Title}"
+                       FontAttributes="Bold" />
+                    <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding Description}"
+                       FontAttributes="Italic" />
+                    <Label Grid.Row="2"
+                       Grid.Column="1"
+                       Text="{Binding Category}"
+                       FontAttributes="Italic" />
+                    <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding Price, StringFormat='{0:C}'}"
+                       FontAttributes="Italic" />
+                    <Label Grid.Row="2"
+                       Grid.Column="3"
+                       Text="{Binding Seller}"
+                       FontAttributes="Italic" />
+
+                    <Image Source="ThreeDots.png" x:Name="ThreeDots" Grid.Row="0" Grid.Column="4">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="NewBuyThreeDotsButton_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+    </StackLayout>
+</ContentPage>

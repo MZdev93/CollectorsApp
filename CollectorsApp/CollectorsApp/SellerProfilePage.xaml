@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:CollectorsApp"
+             x:Class="CollectorsApp.SellerProfilePage"
+             Title="Seller Profile">
+
+    <ContentPage.Resources>
+        <local:ByteArrayToImageSourceConverter x:Key="ByteArrayToImageSourceConverter" />
+    </ContentPage.Resources>
+
+    <StackLayout>
+        <Label x:Name="SellerProfileUsernameLabelLabel" Text="Username: " FontAttributes="Bold"/>
+        <Label x:Name="SellerProfileUsernameLabel"/>
+        <Label x:Name="SellerProfileEmailAddressLabelLabel" Text="Email Address: " FontAttributes="Bold"/>
+        <Label x:Name="SellerProfileEmailAddressLabel"/>
+        <Label x:Name="SellerProfileOtherLabel" Text="Other Collections from this seller:" FontAttributes="Bold"/>
+
+        <CollectionView x:Name="SellerProfileCollectionView" SelectionMode="Single" SelectionChanged="SellerProfileCollectionView_SelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" RowSpacing="10" ColumnSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Image Grid.RowSpan="2"
+                       Source="{Binding Image, Converter={StaticResource ByteArrayToImageSourceConverter}}"
+                       Aspect="AspectFill"
+                       HeightRequest="60"
+                       WidthRequest="60" />
+                        <Image Grid.RowSpan="2"
+                       Source="{Binding ImageUrl}"
+                       Aspect="AspectFill"
+                       HeightRequest="60"
+                       WidthRequest="60" />
+                        <Label Grid.Row="0"
+                        Grid.Column="1"
+                       Text="{Binding Title}"
+                       FontAttributes="Bold" />
+                        <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding Description}"
+                       FontAttributes="Italic" />
+                        <Label Grid.Row="2"
+                       Grid.Column="1"
+                       Text="{Binding Category}"
+                       FontAttributes="Italic" />
+                        <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding Price}"
+                       FontAttributes="Italic" />
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+</ContentPage>

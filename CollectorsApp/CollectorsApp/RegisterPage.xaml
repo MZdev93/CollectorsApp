@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.RegisterPage">
+
+    <ContentPage.Content>
+        <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="Center">
+            <Label x:Name="RegisterUserNameLabel" Text="Username:"/>
+            <Entry x:Name="RegisterUsernameEntry" ReturnType="Next" Placeholder="Enter a username"/>
+            <Label x:Name="RegisterEmailAddressLabel" Text="Email Address:"/>
+            <Entry x:Name="RegisterEmailAddressEntry" ReturnType="Next" Keyboard="Email" Placeholder="Enter an email address:"/>
+            <Label x:Name="ErrorLabel"/>
+            <Label x:Name="RegisterPasswordLabel" Text="Password:"/>
+            <Entry x:Name="RegisterPasswordEntry" IsPassword="True" ReturnType="Next" Placeholder="Enter a password"/>
+            <Label x:Name="RegisterPasswordLabelRepeat" Text="Confirm Password:"/>
+            <Entry x:Name="RegisterPasswordEntryRepeat" IsPassword="True" ReturnType="Done" Placeholder="Confirm your password"/>
+            <Label x:Name="ErrorLabel1"/>
+            <Button x:Name="RegisterButton" Margin="0,20,0,0" Text="Register" TextColor="Black" BackgroundColor="White" Clicked="RegisterButton_Clicked"/>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

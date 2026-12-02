@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.SellDetailPage">
+
+    <ScrollView>
+        <StackLayout HorizontalOptions="Center" VerticalOptions="CenterAndExpand">
+            <Image x:Name="SellDetailImage" Aspect="AspectFill" HeightRequest="480" WidthRequest="240">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="SellOnImageTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+            <Label x:Name="SellDetailTitleLabelLabel" Text="Title: " FontAttributes="Bold"/>
+            <Label x:Name="SellDetailTitleLabel"/>
+            <Label x:Name="SellDetailPriceLabelLabel" Text="Price: " FontAttributes="Bold"/>
+            <Label x:Name="SellDetailPriceLabel"/>
+            <Label x:Name="SellDetailDateLabelLabel" Text="Date: " FontAttributes="Bold"/>
+            <Label x:Name="SellDetailDateLabel"/>
+            <Label x:Name="SellDetailViewsLabelLabel" Text="Views: " FontAttributes="Bold"/>
+            <Label x:Name="SellDetailViewsLabel"/>
+            <Label x:Name="SellDetailAboutLabel" Text="About This Collection" FontAttributes="Bold"/>
+            <Label x:Name="SellDetailAmountOfItemsLabelLabel" Text="Amount Of Items: "/>
+            <Label x:Name="SellDetailAmountOfItemsLabel"/>
+            <Label x:Name="SellDetailDescriptionLabelLabel" Text="Description: " FontAttributes="Bold"/>
+            <Label x:Name="SellDetailDescriptionLabel"/>
+            <Button x:Name="SellDetailStopSellingButton" Margin="0,20,0,0" Text="Stop Selling" Clicked="SellDetailStopSellingButton_Clicked"/>
+            <Button x:Name="SellDetailEditButton" Margin="0,20,0,0" Text="Edit" Clicked="SellDetailEditButton_Clicked"/>
+            <Button x:Name="SellDetailDeleteButton" Margin="0,20,0,0" Text="Delete" Clicked="SellDetailDeleteButton_Clicked"/>
+        </StackLayout>
+
+    </ScrollView>
+
+</ContentPage>

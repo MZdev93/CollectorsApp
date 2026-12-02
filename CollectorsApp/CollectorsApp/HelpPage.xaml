@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.HelpPage"
+            Title="Help">
+    <TableView Intent="Menu">
+        <TableRoot>
+            <TableSection>
+                <TextCell x:Name="SupportCell" Text="Support" TextColor="Silver"/>
+                <TextCell x:Name="FAQCell" Text="FAQ" TextColor="Silver"/>
+                <TextCell x:Name="BugReportCell" Text="Bug Report" TextColor="Silver"/>
+            </TableSection>
+        </TableRoot>
+    </TableView>
+</ContentPage>

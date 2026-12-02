@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:CollectorsApp;assembly=CollectorsApp"
+             x:Class="CollectorsApp.FlyoutMenuPage"
+             Padding="0,40,0,0"
+             Title="Main Menu">
+    <StackLayout>
+        <ListView x:Name="listView" x:FieldModifier="public">
+            <ListView.ItemsSource>
+                <x:Array Type="{x:Type local:FlyoutItemPage}">
+                    <local:FlyoutItemPage Title="Main Menu" IconSource="contacts.png" TargetPage="{x:Type local:HomePage}" />
+                    <local:FlyoutItemPage Title="Cocktails" IconSource="todo.png" TargetPage="{x:Type local:Cocktail.CocktailPage}" />
+                    <local:FlyoutItemPage Title="My Collection" IconSource="todo.png" TargetPage="{x:Type local:MyCollectionPage}" />
+                    <local:FlyoutItemPage Title="Buy" IconSource="reminders.png" TargetPage="{x:Type local:BuyPage}" />
+                    <local:FlyoutItemPage Title="Sell" IconSource="reminders.png" TargetPage="{x:Type local:SellPage}" />
+                    <local:FlyoutItemPage Title="Auction" IconSource="reminders.png" TargetPage="{x:Type local:AuctionPage}" />
+                    <local:FlyoutItemPage Title="Requests" IconSource="reminders.png" TargetPage="{x:Type local:RequestsPage}" />
+                    <local:FlyoutItemPage Title="Settings" IconSource="reminders.png" TargetPage="{x:Type local:SettingsPage}" />
+                    <local:FlyoutItemPage Title="Help" IconSource="reminders.png" TargetPage="{x:Type local:HelpPage}" />
+                    <local:FlyoutItemPage Title="Logout" IconSource="reminders.png" TargetPage="{x:Type local:MainPage}" />
+                    
+                </x:Array>
+            </ListView.ItemsSource>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid Padding="5,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30"/>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="{Binding IconSource}" />
+                            <Label Grid.Column="1" Text="{Binding Title}" />
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+</ContentPage>

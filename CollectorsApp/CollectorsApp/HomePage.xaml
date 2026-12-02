@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+            xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:CollectorsApp"
+            x:Class="CollectorsApp.HomePage"
+            NavigationPage.HasBackButton="False"
+            Title="Main Menu">
+
+    <StackLayout>
+        <!-- CarouselView to display the changing images -->
+        <CarouselView x:Name="carouselView"
+                  HeightRequest="200"
+                  Position="{Binding CurrentImageIndex}"
+                  ItemsSource="{Binding Images}"
+                  IsSwipeEnabled="false"
+                  IsBounceEnabled="true">
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Image Source="{Binding ImageUrl}" />
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <!-- Grid to hold the four image buttons -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- First image button -->
+            <ImageButton Grid.Row="0"
+                   Grid.Column="0"
+                   Source="my_collection_image.png"
+                   Aspect="AspectFit"
+                    />
+
+            <!-- Second image button -->
+            <ImageButton Grid.Row="0"
+                   Grid.Column="1"
+                   Source="buy_image.png"
+                   Aspect="AspectFit"
+                    />
+
+            <!-- Third image button -->
+            <ImageButton Grid.Row="1"
+                   Grid.Column="0"
+                   Source="sell_image.png"
+                   Aspect="AspectFit"
+                    />
+
+            <!-- Fourth image button -->
+            <ImageButton Grid.Row="1"
+                   Grid.Column="1"
+                   Source="auction_image.png"
+                   Aspect="AspectFit"
+                    />
+        </Grid>
+    </StackLayout>
+
+</ContentPage>

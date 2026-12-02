@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.MyCollectionAddPage"
+             Title="Add a Collection">
+
+    <ContentPage.Content>
+        <ScrollView>
+        <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="Center">
+            <Label x:Name="MyCollectionCreateTitleLabel" Text="Title" FontAttributes="Bold"/>
+            <Entry x:Name="MyCollectionCreateTitleEntry" ReturnType="Next" Placeholder="Enter a Title"/>
+            <Label x:Name="MyCollectionCreateDescriptionLabel" Text="Description: " FontAttributes="Bold"/>
+            <Entry x:Name="MyCollectionCreateDescriptionEntry" ReturnType="Next" Keyboard="Email" Placeholder="Enter a Description"/>
+            <Label x:Name="MyCollectionCreateCategoryLabel" Text="Category: " FontAttributes="Bold"/>
+            <Picker x:Name="MyCollectionCreateCategoryPicker" Title="Select a Category">
+                    <Picker.Items>
+                        <x:String>Cards</x:String>
+                        <x:String>Coins</x:String>
+                        <x:String>Postage Stamps</x:String>
+                        <x:String>Toys</x:String>
+                        <x:String>Other</x:String>
+                    </Picker.Items>
+            </Picker>
+            <Label x:Name="MyCollectionCreateNumberOfItemsLabel" Text="Number of Items: " FontAttributes="Bold"/>
+            <Entry x:Name="MyCollectionCreateNumberOfItemsEntry" Keyboard="Numeric"  ReturnType="Next" Placeholder="Enter a number of items"/>
+            <Label x:Name="MyCollectionCreatePriceLabel" Text="Price: " FontAttributes="Bold"/>
+            <Entry x:Name="MyCollectionCreatePriceEntry" Keyboard="Numeric" ReturnType="Done" Placeholder="Enter a price"/>
+
+            <Label x:Name="MyCollectionCreateImageUrlLabel" Text="Image Url: " FontAttributes="Bold"/>
+                <Entry x:Name="MyCollectionCreateImageUrlEntry" Keyboard="Url" ReturnType="Done" Placeholder="Enter an Image Url" TextChanged="MyCollectionCreateImageUrlEntry_TextChanged"/>
+            <Label x:Name="MyCollectionCreateOrLabel1" Text="OR" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+            <Button x:Name="MyCollectionCreatePickImageButton" Margin="0,20,0,0" Text="Pick Image" TextColor="Black" BackgroundColor="White" Clicked="MyCollectionPickImageButton_Clicked"/>
+            <Label x:Name="MyCollectionCreateOrLabel2" Text="OR" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+            <Button x:Name="MyCollectionCreateCaptureImageButton" Margin="0,20,0,0" Text="Capture Image" TextColor="Black" BackgroundColor="White" Clicked="MyCollectionCaptureImageButton_Clicked"/>
+            <Label x:Name="MyCollectionCreateResultImageLabel" Text="Chosen image: " FontAttributes="Bold"/>
+            <Image x:Name="ResultImage"/>
+
+            <StackLayout Orientation="Horizontal">
+            <CheckBox x:Name="MyCollectionCreateSellCheckbox"/>
+            <Label x:Name="MyCollectionCreateSellLabel" Text="Sell:" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+            <CheckBox x:Name="MyCollectionCreateWillingToTradeCheckbox"/>
+            <Label x:Name="MyCollectionCreateWillingToTradeLabel" Text="Willing to trade:" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+            <CheckBox x:Name="MyCollectionCreateAddToAuctionCheckbox"/>
+            <Label x:Name="MyCollectionCreateAddToAuctionLabel" Text="Add to Auction:" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+            </StackLayout>
+            <Button x:Name="MyCollectionCreateButton" Margin="0,20,0,0" Text="Create" TextColor="Black" BackgroundColor="White" Clicked="MyCollectionCreateButton_Clicked"/>
+
+                </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+</ContentPage>

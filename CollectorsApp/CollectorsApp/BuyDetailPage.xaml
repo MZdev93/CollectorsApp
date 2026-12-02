@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.BuyDetailPage"
+             Title="Buy Details">
+
+    <ScrollView>
+        <StackLayout HorizontalOptions="Center" VerticalOptions="CenterAndExpand">
+            <Image x:Name="BuyDetailImage" Aspect="AspectFill" HeightRequest="480" WidthRequest="240">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="BuyOnImageTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+            <Label x:Name="BuyDetailTitleLabelLabel" Text="Title: " FontAttributes="Bold"/>
+            <Label x:Name="BuyDetailTitleLabel"/>
+            <Label x:Name="BuyDetailPriceLabelLabel" Text="Price: " FontAttributes="Bold"/>
+            <Label x:Name="BuyDetailPriceLabel"/>
+            <Label x:Name="BuyDetailSellerLabelLabel" Text="Seller: " FontAttributes="Bold"/>
+            <Label x:Name="BuyDetailSellerLabel">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="BuyDetailSellerLabel_Tapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label x:Name="BuyDetailDateLabelLabel" Text="Date: " FontAttributes="Bold"/>
+            <Label x:Name="BuyDetailDateLabel"/>
+            <Label x:Name="BuyDetailViewsLabelLabel" Text="Views: " FontAttributes="Bold"/>
+            <Label x:Name="BuyDetailViewsLabel"/>
+            <Label x:Name="BuyDetailAboutLabel" Text="About This Collection" FontAttributes="Bold"/>
+            <Label x:Name="BuyDetailAmountOfItemsLabelLabel" Text="Amount Of Items: "/>
+            <Label x:Name="BuyDetailAmountOfItemsLabel"/>
+            <Label x:Name="BuyDetailDescriptionLabelLabel" Text="Description: " FontAttributes="Bold"/>
+            <Label x:Name="BuyDetailDescriptionLabel"/>
+            <Button x:Name="BuyBuyDetailButton" Margin="0,20,0,0" Text="Buy" Clicked="BuyBuyDetailButton_Clicked"/>
+            <Button x:Name="BuyTradeDetailButton" Margin="0,20,0,0" Text="Trade" Clicked="BuyTradeDetailButton_Clicked"/>
+            <Button x:Name="BuyFavouriteDetailButton" Margin="0,20,0,0" Text="Favourite" Clicked="BuyFavouriteDetailButton_Clicked"/>
+        </StackLayout>
+
+    </ScrollView>
+
+</ContentPage>

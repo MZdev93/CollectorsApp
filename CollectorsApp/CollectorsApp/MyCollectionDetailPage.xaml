@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              xmlns:local="clr-namespace:CollectorsApp"
+             x:Class="CollectorsApp.MyCollectionDetailPage"
+             Title="Details">
+    <ScrollView>
+        <StackLayout HorizontalOptions="Center" VerticalOptions="CenterAndExpand">
+            <Image x:Name="MyCollectionDetailImage" Aspect="AspectFill" HeightRequest="480" WidthRequest="240">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="MyCollectionOnImageTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+            <Label x:Name="MyCollectionDetailTitleLabelLabel" Text="Title: " FontAttributes="Bold"/>
+            <Label x:Name="MyCollectionDetailTitleLabel"/>
+            <Label x:Name="MyCollectionDetailPriceLabelLabel" Text="Price: " FontAttributes="Bold"/>
+            <Label x:Name="MyCollectionDetailPriceLabel"/>
+            <Label x:Name="MyCollectionDetailDateLabelLabel" Text="Date: " FontAttributes="Bold"/>
+            <Label x:Name="MyCollectionDetailDateLabel"/>
+            <Label x:Name="MyCollectionDetailViewsLabelLabel" Text="Views: " FontAttributes="Bold"/>
+            <Label x:Name="MyCollectionDetailViewsLabel"/>
+            <Label x:Name="MyCollectionDetailAboutLabel" Text="About This Collection" FontAttributes="Bold"/>
+            <Label x:Name="MyCollectionDetailAmountOfItemsLabelLabel" Text="Amount Of Items: "/>
+            <Label x:Name="MyCollectionDetailAmountOfItemsLabel"/>
+            <Label x:Name="MyCollectionDetailDescriptionLabelLabel" Text="Description: " FontAttributes="Bold"/>
+            <Label x:Name="MyCollectionDetailDescriptionLabel"/>
+            <Button x:Name="MyCollectionDetailEditButton" Margin="0,20,0,0" Text="Edit" Clicked="MyCollectionDetailEditButton_Clicked"/>
+            <Button x:Name="MyCollectionDetailDeleteButton" Margin="0,20,0,0" Text="Delete" Clicked="MyCollectionDetailDeleteButton_Clicked"/>
+        </StackLayout>
+
+    </ScrollView>
+
+</ContentPage>

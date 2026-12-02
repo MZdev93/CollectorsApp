@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.MainPage"
+             BackgroundImageSource=""
+             NavigationPage.HasBackButton="False">
+
+    <StackLayout>
+        <Frame BackgroundColor="#121212" Padding="24" CornerRadius="0">
+            <StackLayout>
+                <Image Source="Logo.png" Aspect="AspectFit" WidthRequest="235" HeightRequest="114"/>
+                <Label Text="Collectors App" HorizontalTextAlignment="Center" TextColor="Silver" FontSize="36" FontFamily="Playfair"/>
+            </StackLayout>
+        </Frame>
+
+
+
+        <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="Center">
+            <Label x:Name="UsernameLabel" Text="Username/Email address:" TextColor="Black" FontAttributes="Bold"/>
+            <Entry x:Name="UsernameEntry" ReturnType="Next" Keyboard="Email" Placeholder="Enter your username/e-mail address"/>
+            <Label x:Name="PasswordLabel" Text="Password:" TextColor="Black" FontAttributes="Bold"/>
+            <Entry x:Name="PasswordEntry" IsPassword="True" ReturnType="Go" ReturnCommand="{Binding LoginButton_Clicked}" Placeholder="Enter your password"/>
+
+            <StackLayout Orientation="Horizontal">
+            <CheckBox x:Name="RememberLoginCheckbox" Color="Black" />
+            <Label x:Name="RememberLoginLabel" Text="Remember Login" TextColor="Black" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+            <Label x:Name="ForgotPasswordLabel" Text="Forgot Password?" FontAttributes="Bold" TextColor="Black" TextDecorations="Underline" VerticalOptions="CenterAndExpand" HorizontalOptions="EndAndExpand">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="ForgotPasswordGestureRecognizer_Tapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+            </StackLayout>
+
+            <Button x:Name="LoginButton" Margin="0,20,0,0" Text="Login" TextColor="Black" BackgroundColor="White" Clicked="LoginButton_Clicked" Style="{StaticResource Button1Style}"/>
+            <Label HorizontalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span x:Name="DontHaveAnAccountLabel" Text="Don't have an account? " TextColor="Black"/>
+                        <Span x:Name="RegisterLabel" Text="Register" TextColor="Black" FontAttributes="Bold" TextDecorations="Underline"/>
+                    </FormattedString>
+                </Label.FormattedText>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </StackLayout>
+
+    </StackLayout>
+
+</ContentPage>

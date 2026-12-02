@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.SellAddPage">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="Center">
+                <Label x:Name="SellCreateTitleLabel" Text="Title" FontAttributes="Bold"/>
+                <Entry x:Name="SellCreateTitleEntry" ReturnType="Next" Placeholder="Enter a Title"/>
+                <Label x:Name="SellCreateDescriptionLabel" Text="Description: " FontAttributes="Bold"/>
+                <Entry x:Name="SellCreateDescriptionEntry" ReturnType="Next" Keyboard="Email" Placeholder="Enter a Description"/>
+                <Label x:Name="SellCreateCategoryLabel" Text="Category: " FontAttributes="Bold"/>
+                <Picker x:Name="SellCreateCategoryPicker" Title="Select a Category">
+                    <Picker.Items>
+                        <x:String>Cards</x:String>
+                        <x:String>Coins</x:String>
+                        <x:String>Postage Stamps</x:String>
+                        <x:String>Toys</x:String>
+                        <x:String>Other</x:String>
+                    </Picker.Items>
+                </Picker>
+                <Label x:Name="SellCreateNumberOfItemsLabel" Text="Number of Items: " FontAttributes="Bold"/>
+                <Entry x:Name="SellCreateNumberOfItemsEntry" Keyboard="Numeric"  ReturnType="Next" Placeholder="Enter a number of items"/>
+                <Label x:Name="SellCreatePriceLabel" Text="Price: " FontAttributes="Bold"/>
+                <Entry x:Name="SellCreatePriceEntry" Keyboard="Numeric" ReturnType="Done" Placeholder="Enter a price"/>
+
+                <Label x:Name="SellCreateImageUrlLabel" Text="Image Url: " FontAttributes="Bold"/>
+                <Entry x:Name="SellCreateImageUrlEntry" Keyboard="Url" ReturnType="Done" Placeholder="Enter an Image Url" TextChanged="SellCreateImageUrlEntry_TextChanged"/>
+                <Label x:Name="SellCreateOrLabel1" Text="OR" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                <Button x:Name="SellCreatePickImageButton" Margin="0,20,0,0" Text="Pick Image" TextColor="Black" BackgroundColor="White" Clicked="SellCreatePickImageButton_Clicked"/>
+                <Label x:Name="SellCreateOrLabel2" Text="OR" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                <Button x:Name="SellCreateCaptureImageButton" Margin="0,20,0,0" Text="Capture Image" TextColor="Black" BackgroundColor="White" Clicked="SellCreateCaptureImageButton_Clicked"/>
+                <Label x:Name="SellCreateResultImageLabel" Text="Chosen image: " FontAttributes="Bold"/>
+                <Image x:Name="ResultImage"/>
+
+                <StackLayout Orientation="Horizontal">
+                <CheckBox x:Name="SellCreateWillingToTradeCheckbox"/>
+                <Label x:Name="SellCreateWillingToTradeLabel" Text="Willing to trade:" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+                <CheckBox x:Name="SellCreateAddToAuctionCheckbox"/>
+                <Label x:Name="SellCreateAddToAuctionLabel" Text="Add to Auction:" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+                </StackLayout>
+                <Button x:Name="SellCreateButton" Margin="0,20,0,0" Text="Create" TextColor="Black" BackgroundColor="White" Clicked="SellCreateButton_Clicked"/>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+</ContentPage>

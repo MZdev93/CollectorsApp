@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:CollectorsApp"
+             x:Class="CollectorsApp.MyCollectionPage"
+             Title="My Collection">
+
+    <ContentPage.Resources>
+        <local:ByteArrayToImageSourceConverter x:Key="ByteArrayToImageSourceConverter" />
+    </ContentPage.Resources>
+
+    <AbsoluteLayout>
+    <CollectionView x:Name="MyCollectionCollectionView" SelectionMode="Single" SelectionChanged="MyCollection_SelectionChanged">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                    <Grid Padding="10" RowSpacing="10" ColumnSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Image Grid.RowSpan="2"
+                       Source="{Binding Image, Converter={StaticResource ByteArrayToImageSourceConverter}}"
+                       Aspect="AspectFill"
+                       HeightRequest="60"
+                       WidthRequest="60" />
+                        <Image Grid.RowSpan="2"
+                       Source="{Binding ImageUrl}"
+                       Aspect="AspectFill"
+                       HeightRequest="60"
+                       WidthRequest="60" />
+                        <Label Grid.Row="0"
+                        Grid.Column="1"
+                       Text="{Binding Title}"
+                       FontAttributes="Bold" />
+                        <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding Description}"
+                       FontAttributes="Italic" />
+                        <Label Grid.Row="2"
+                       Grid.Column="1"
+                       Text="{Binding Category}"
+                       FontAttributes="Italic" />
+                        <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding Price, StringFormat='{0:C}'}"
+                       FontAttributes="Italic"/>
+                        <Label Grid.Row="1"
+                       Grid.Column="4"
+                       Text="{Binding OnSale}"
+                       FontAttributes="Bold" >
+                       <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding OnSale}" Value="True">
+                                    <Setter Property="Text" Value="Selling" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding OnSale}" Value="False">
+                                    <Setter Property="Text" Value="" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                       </Label>
+                       <Label Grid.Row="2"
+                       Grid.Column="4"
+                       Text="{Binding WillingToTrade}"
+                       FontAttributes="Bold" >
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding WillingToTrade}" Value="True">
+                                    <Setter Property="Text" Value="Willing to Trade" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding WillingToTrade}" Value="False">
+                                    <Setter Property="Text" Value="" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <Label Grid.Row="3"
+                       Grid.Column="4"
+                       Text="{Binding Auction}"
+                       FontAttributes="Bold"
+                       VerticalOptions="End" >
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding Auction}" Value="True">
+                                    <Setter Property="Text" Value="Auctioned" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding Auction}" Value="False">
+                                    <Setter Property="Text" Value="" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Image Source="ThreeDots.png" x:Name="ThreeDots" Grid.Row="0" Grid.Column="4">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="MyCollectionThreeDotsButton_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
+                
+                </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+        <ImageButton Source="Plus.png"
+            BackgroundColor="Transparent"
+            AbsoluteLayout.LayoutFlags="PositionProportional"  
+            AbsoluteLayout.LayoutBounds=".95,.95,60,60" 
+            Clicked="MyCollectionPlusButton_Clicked"/>
+    </AbsoluteLayout>
+</ContentPage>

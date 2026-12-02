@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectorsApp.SellEditPage">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="Center">
+                <Label x:Name="SellEditTitleLabel" Text="Title" FontAttributes="Bold"/>
+                <Entry x:Name="SellEditTitleEntry" ReturnType="Next" Placeholder="Enter a Title"/>
+                <Label x:Name="SellEditDescriptionLabel" Text="Description: " FontAttributes="Bold"/>
+                <Entry x:Name="SellEditDescriptionEntry" ReturnType="Next" Keyboard="Email" Placeholder="Enter a Description"/>
+                <Label x:Name="SellEditCategoryLabel" Text="Category: " FontAttributes="Bold"/>
+                <Picker x:Name="SellEditCategoryPicker" Title="Select a Category">
+                    <Picker.Items>
+                        <x:String>Cards</x:String>
+                        <x:String>Coins</x:String>
+                        <x:String>Postage Stamps</x:String>
+                        <x:String>Toys</x:String>
+                        <x:String>Other</x:String>
+                    </Picker.Items>
+                </Picker>
+                <Label x:Name="SellEditNumberOfItemsLabel" Text="Number of Items: " FontAttributes="Bold"/>
+                <Entry x:Name="SellEditNumberOfItemsEntry" Keyboard="Numeric"  ReturnType="Next" Placeholder="Enter a number of items"/>
+                <Label x:Name="SellEditPriceLabel" Text="Price: " FontAttributes="Bold"/>
+                <Entry x:Name="SellEditPriceEntry" Keyboard="Numeric" ReturnType="Done" Placeholder="Enter a price"/>
+
+                <Label x:Name="SellEditImageUrlLabel" Text="Image Url: " FontAttributes="Bold"/>
+                <Entry x:Name="SellEditImageUrlEntry" Keyboard="Url" ReturnType="Done" Placeholder="Enter an Image Url" TextChanged="SellEditImageUrlEntry_TextChanged"/>
+                <Label x:Name="SellEditOrLabel1" Text="OR" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                <Button x:Name="SellEditPickImageButton" Margin="0,20,0,0" Text="Pick Image" TextColor="Black" BackgroundColor="White" Clicked="SellEditPickImageButton_Clicked"/>
+                <Label x:Name="SellEditOrLabel2" Text="OR" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                <Button x:Name="SellEditCaptureImageButton" Margin="0,20,0,0" Text="Capture Image" TextColor="Black" BackgroundColor="White" Clicked="SellEditCaptureImageButton_Clicked"/>
+                <Label x:Name="SellEditResultImageLabel" Text="Chosen image: " FontAttributes="Bold"/>
+                <Image x:Name="ResultImage"/>
+
+                <StackLayout Orientation="Horizontal">
+                <CheckBox x:Name="SellEditWillingToTradeCheckbox"/>
+                <Label x:Name="SellEditWillingToTradeLabel" Text="Willing to trade:" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+                <CheckBox x:Name="SellEditAddToAuctionCheckbox"/>
+                <Label x:Name="SellEditAddToAuctionLabel" Text="Add to Auction:" FontAttributes="Bold" VerticalOptions="CenterAndExpand"/>
+                </StackLayout>
+                <Button x:Name="SellEditButton" Margin="0,20,0,0" Text="Edit" TextColor="Black" BackgroundColor="White" Clicked="SellEditButton_Clicked"/>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+</ContentPage>
